@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Shell */
+  --bg-void:       #07070c;
+  --bg-surface:    #0c0c15;
+  --border-subtle: #171724;
+  --border-strong: #242436;
+  --text-primary:  #e6e6f0;
+  --text-secondary:#7a7a98;
+  --text-muted:    #3e3e52;
+  --accent-blue:   #3d7fff;
+
+  /* Document (cream paper) */
+  --doc-bg:        #f4f0e6;
+  --doc-text:      #12121e;
+  --doc-secondary: #3e3e52;
+  --doc-border:    #c8c4b8;
+  --doc-rule:      #2a2a36;
+
+  /* Severity */
+  --sev-nominal:   #2d8a5e;
+  --sev-anomaly:   #c47d14;
+  --sev-critical:  #c23030;
+  --sev-los:       #07070c;
+
+  /* Fonts */
+  --font-mono: var(--font-mono-loaded, 'Courier New', monospace);
+  --font-sans: var(--font-sans-loaded, 'Inter', sans-serif);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg-void);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.mission-input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.timeline-dot {
+  clip-path: circle(50%);
+}
+
+.report-document {
+  max-width: 900px;
+  margin: 0 auto;
+  transform: perspective(1400px) rotateX(1.2deg);
+  transform-origin: top center;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    0 12px 40px rgba(0, 0, 0, 0.7),
+    0 40px 80px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 639px) {
+  .report-document {
+    transform: none;
+  }
+}
+
+@media print {
+  [data-classification-banner] {
+    display: none;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .report-document {
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .print-report-button {
+    display: none;
+  }
+}
